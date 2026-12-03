@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	goruntime "runtime"
 	"strings"
 	"time"
 
@@ -27,13 +28,33 @@ type AppConfig struct {
 	ExportFields []string `json:"exportFields"`
 }
 
+func isWritable(dir string) bool {
+	f, err := os.CreateTemp(dir, ".kardoo-write-test-*")
+	if err != nil {
+		return false
+	}
+	name := f.Name()
+	f.Close()
+	os.Remove(name)
+	return true
+}
+
 func getConfigPath() (string, error) {
-	exe, err := os.Executable()
+	// Windows portable : à côté de l'exe si le dossier est inscriptible
+	if goruntime.GOOS == "windows" {
+		if exe, err := os.Executable(); err == nil {
+			dir := filepath.Dir(exe)
+			if isWritable(dir) {
+				return filepath.Join(dir, "Kardoo.appconfig"), nil
+			}
+		}
+	}
+	// Sinon : dossier de config de l'utilisateur (XDG sous Linux)
+	base, err := os.UserConfigDir()
 	if err != nil {
 		return "", err
 	}
-	dir := filepath.Dir(exe)
-	return filepath.Join(dir, "Kardoo.appconfig"), nil
+	return filepath.Join(base, "Kardoo", "Kardoo.appconfig"), nil
 }
 
 func (a *App) LoadConfig() (AppConfig, error) {
@@ -81,7 +102,7 @@ func (a *App) startup(ctx context.Context) {
 }
 
 func (a *App) OpenVCardFile() (map[string]string, error) {
-	file, err := runtime.OpenFileDialog(a.ctx, runtime.OpenDialogOptions{
+	file, err := a.openFileDialog(runtime.OpenDialogOptions{
 		Title:   "Ouvrir un fichier vCard",
 		Filters: []runtime.FileFilter{{DisplayName: "vCard (*.vcf)", Pattern: "*.vcf"}},
 	})
@@ -96,7 +117,7 @@ func (a *App) OpenVCardFile() (map[string]string, error) {
 }
 
 func (a *App) OpenImageFile() (string, error) {
-	file, err := runtime.OpenFileDialog(a.ctx, runtime.OpenDialogOptions{
+	file, err := a.openFileDialog(runtime.OpenDialogOptions{
 		Title:   "Choisir une photo",
 		Filters: []runtime.FileFilter{{DisplayName: "Images (*.jpg, *.jpeg, *.png)", Pattern: "*.jpg;*.jpeg;*.png"}},
 	})
@@ -149,7 +170,7 @@ func (a *App) SaveVCardFile(path string, content string, backup bool, backupDir 
 }
 
 func (a *App) ChooseDirectory() (string, error) {
-	return runtime.OpenDirectoryDialog(a.ctx, runtime.OpenDialogOptions{
+	return a.openDirectoryDialog(runtime.OpenDialogOptions{
 		Title: "Choisir le dossier de backup",
 	})
 }
@@ -166,7 +187,7 @@ func (a *App) SetWindowPosition(x, y, w, h int) {
 }
 
 func (a *App) OpenSoundFile() (string, error) {
-	file, err := runtime.OpenFileDialog(a.ctx, runtime.OpenDialogOptions{
+	file, err := a.openFileDialog(runtime.OpenDialogOptions{
 		Title: "Choisir un fichier audio",
 		Filters: []runtime.FileFilter{
 			{DisplayName: "Audio (*.ogg, *.mp3, *.wav)", Pattern: "*.ogg;*.mp3;*.wav"},
@@ -316,6 +337,7 @@ func (a *App) WindowToggleMaximise() {
 }
 
 func (a *App) WindowClose() {
+	a.saveWindowState(a.ctx)
 	runtime.Quit(a.ctx)
 }
 
