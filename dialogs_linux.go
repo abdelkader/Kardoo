@@ -12,8 +12,8 @@ import (
 
 // Convertit les filtres Wails ("*.jpg;*.png") en filtres du portail.
 // Les globs du portail sont sensibles à la casse : on ajoute aussi *.JPG.
-func toFilters(filters []runtime.FileFilter) []filechooser.Filter {
-	var out []filechooser.Filter
+func toFilters(filters []runtime.FileFilter) []*filechooser.Filter {
+	var out []*filechooser.Filter
 	for _, f := range filters {
 		var rules []filechooser.Rule
 		for _, p := range strings.Split(f.Pattern, ";") {
@@ -26,7 +26,7 @@ func toFilters(filters []runtime.FileFilter) []filechooser.Filter {
 				filechooser.Rule{Type: filechooser.GlobPattern, Pattern: strings.ToUpper(p)},
 			)
 		}
-		out = append(out, filechooser.Filter{Name: f.DisplayName, Rules: rules})
+		out = append(out, &filechooser.Filter{Name: f.DisplayName, Rules: rules})
 	}
 	return out
 }

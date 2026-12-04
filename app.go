@@ -342,7 +342,7 @@ func (a *App) WindowClose() {
 }
 
 func (a *App) OpenImportFiles(title string) ([]map[string]string, error) {
-	files, err := runtime.OpenMultipleFilesDialog(a.ctx, runtime.OpenDialogOptions{
+	files, err := a.openMultipleFilesDialog(runtime.OpenDialogOptions{
 		Title: title,
 		Filters: []runtime.FileFilter{
 			{DisplayName: "Contacts (*.vcf, *.json, *.xml, *.csv)", Pattern: "*.vcf;*.json;*.xml;*.csv"},
