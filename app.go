@@ -102,7 +102,7 @@ func (a *App) startup(ctx context.Context) {
 }
 
 func (a *App) OpenVCardFile(title string) (map[string]string, error) {
-	file, err := runtime.OpenFileDialog(a.ctx, runtime.OpenDialogOptions{
+	file, err := a.openFileDialog(runtime.OpenDialogOptions{
 		Title:   title,
 		Filters: []runtime.FileFilter{{DisplayName: "vCard (*.vcf)", Pattern: "*.vcf"}},
 	})
@@ -117,7 +117,7 @@ func (a *App) OpenVCardFile(title string) (map[string]string, error) {
 }
 
 func (a *App) OpenImageFile(title string) (string, error) {
-	file, err := runtime.OpenFileDialog(a.ctx, runtime.OpenDialogOptions{
+	file, err := a.openFileDialog(runtime.OpenDialogOptions{
 		Title:   title,
 		Filters: []runtime.FileFilter{{DisplayName: "Images (*.jpg, *.jpeg, *.png)", Pattern: "*.jpg;*.jpeg;*.png"}},
 	})
@@ -157,7 +157,7 @@ func (a *App) SaveVCardFile(title string, path string, content string, backup bo
 
 	if path == "" {
 		var err error
-		path, err = runtime.SaveFileDialog(a.ctx, runtime.SaveDialogOptions{
+		path, err = a.saveFileDialog(runtime.SaveDialogOptions{
 			Title:           title,
 			DefaultFilename: "contacts.vcf",
 			Filters:         []runtime.FileFilter{{DisplayName: "vCard (*.vcf)", Pattern: "*.vcf"}},
@@ -170,7 +170,7 @@ func (a *App) SaveVCardFile(title string, path string, content string, backup bo
 }
 
 func (a *App) ChooseDirectory(title string) (string, error) {
-	return runtime.OpenDirectoryDialog(a.ctx, runtime.OpenDialogOptions{
+	return a.openDirectoryDialog(runtime.OpenDialogOptions{
 		Title: title,
 	})
 }
@@ -187,7 +187,7 @@ func (a *App) SetWindowPosition(x, y, w, h int) {
 }
 
 func (a *App) OpenSoundFile(title string) (string, error) {
-	file, err := runtime.OpenFileDialog(a.ctx, runtime.OpenDialogOptions{
+	file, err := a.openFileDialog(runtime.OpenDialogOptions{
 		Title: title,
 		Filters: []runtime.FileFilter{
 			{DisplayName: "Audio (*.ogg, *.mp3, *.wav)", Pattern: "*.ogg;*.mp3;*.wav"},
@@ -234,7 +234,7 @@ func (a *App) SaveContactPhoto(title string, base64Data string, defaultName stri
 		return err
 	}
 
-	file, err := runtime.SaveFileDialog(a.ctx, runtime.SaveDialogOptions{
+	file, err := a.saveFileDialog(runtime.SaveDialogOptions{
 		Title:           title,
 		DefaultFilename: defaultName + ext,
 		Filters: []runtime.FileFilter{
@@ -249,7 +249,7 @@ func (a *App) SaveContactPhoto(title string, base64Data string, defaultName stri
 }
 
 func (a *App) NewVCardFile(title string) (map[string]string, error) {
-	file, err := runtime.SaveFileDialog(a.ctx, runtime.SaveDialogOptions{
+	file, err := a.saveFileDialog(runtime.SaveDialogOptions{
 		Title:           title,
 		DefaultFilename: "contacts.vcf",
 		Filters: []runtime.FileFilter{
@@ -263,7 +263,7 @@ func (a *App) NewVCardFile(title string) (map[string]string, error) {
 }
 
 func (a *App) ExportContact(title string, content string, defaultName string) error {
-	file, err := runtime.SaveFileDialog(a.ctx, runtime.SaveDialogOptions{
+	file, err := a.saveFileDialog(runtime.SaveDialogOptions{
 		Title:           "Exporter le contact",
 		DefaultFilename: defaultName + ".vcf",
 		Filters: []runtime.FileFilter{
@@ -286,7 +286,7 @@ func (a *App) ExportToFile(title string, content string, defaultName string, ext
 		filterName = "XML"
 	}
 
-	file, err := runtime.SaveFileDialog(a.ctx, runtime.SaveDialogOptions{
+	file, err := a.saveFileDialog(runtime.SaveDialogOptions{
 		Title:           title,
 		DefaultFilename: defaultName + ext,
 		Filters: []runtime.FileFilter{
@@ -300,7 +300,7 @@ func (a *App) ExportToFile(title string, content string, defaultName string, ext
 }
 
 func (a *App) ExportToFolder(title string, files map[string]string) error {
-	dir, err := runtime.OpenDirectoryDialog(a.ctx, runtime.OpenDialogOptions{
+	dir, err := a.openDirectoryDialog(runtime.OpenDialogOptions{
 		Title: title,
 	})
 	if err != nil || dir == "" {

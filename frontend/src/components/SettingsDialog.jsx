@@ -61,7 +61,7 @@ export default function SettingsDialog({ open, onClose }) {
     backupDir: "",
     language: "",
   });
-  const [saved, setSaved] = useState(false);
+  
   const isAllSelected =
     !config.exportFields || config.exportFields.length === 0;
   useEffect(() => {
@@ -72,7 +72,6 @@ export default function SettingsDialog({ open, onClose }) {
 
   const update = (field, value) => {
     setConfig((prev) => ({ ...prev, [field]: value }));
-    setSaved(false);
   };
 
   const handleChooseDir = async () => {
@@ -84,15 +83,15 @@ export default function SettingsDialog({ open, onClose }) {
     }
   };
 
-  const handleSave = async () => {
-    try {
-      await SaveConfig(config);
-      setSaved(true);
-      setTimeout(() => setSaved(false), 2000);
-    } catch (e) {
-      console.error("SaveConfig failed:", e);
-    }
-  };
+const handleSave = async () => {
+  try {
+    await SaveConfig(config);
+    if (config.language) i18n.changeLanguage(config.language);
+    onClose();
+  } catch (e) {
+    console.error("SaveConfig failed:", e);
+  }
+};
 
   return (
     <Modal
@@ -105,7 +104,7 @@ export default function SettingsDialog({ open, onClose }) {
           {t("settings.close")}
         </Button>,
         <Button key="save" type="primary" onClick={handleSave}>
-          {saved ? t("settings.saved") : t("settings.save")}
+          {t("settings.save")}
         </Button>,
       ]}
     >
@@ -163,18 +162,15 @@ export default function SettingsDialog({ open, onClose }) {
         headStyle={headStyle}
       >
         <Select
-          size="small"
-          value={i18n.language}
-          onChange={(lng) => {
-            i18n.changeLanguage(lng);
-            update("language", lng);
-          }}
-          options={[
-            { value: "fr", label: "🇫🇷 Français" },
-            { value: "en", label: "🇬🇧 English" },
-          ]}
-          style={{ width: 160 }}
-        />
+  size="small"
+  value={config.language || i18n.language}
+  onChange={(lng) => update("language", lng)}
+  options={[
+    { value: "fr", label: "🇫🇷 Français" },
+    { value: "en", label: "🇬🇧 English" },
+  ]}
+  style={{ width: 160 }}
+/>
       </Card>
 
       <Card

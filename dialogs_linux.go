@@ -10,6 +10,8 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
+// Convertit les filtres Wails ("*.jpg;*.png") en filtres du portail.
+// Les globs du portail sont sensibles à la casse : on ajoute aussi *.JPG.
 func toFilters(filters []runtime.FileFilter) []filechooser.Filter {
 	var out []filechooser.Filter
 	for _, f := range filters {
@@ -19,7 +21,6 @@ func toFilters(filters []runtime.FileFilter) []filechooser.Filter {
 			if p == "" {
 				continue
 			}
-			// Les globs du portail sont sensibles à la casse : on ajoute *.VCF
 			rules = append(rules,
 				filechooser.Rule{Type: filechooser.GlobPattern, Pattern: p},
 				filechooser.Rule{Type: filechooser.GlobPattern, Pattern: strings.ToUpper(p)},
@@ -30,6 +31,7 @@ func toFilters(filters []runtime.FileFilter) []filechooser.Filter {
 	return out
 }
 
+// Le portail renvoie des URI (file:///...), on veut des chemins.
 func uriToPath(s string) string {
 	u, err := url.Parse(s)
 	if err != nil || u.Scheme != "file" {
@@ -38,11 +40,12 @@ func uriToPath(s string) string {
 	return u.Path
 }
 
-func (a *App) openMultipleFilesDialog(o runtime.OpenDialogOptions) ([]string, error) {
-	uris, err := filechooser.OpenFile("", o.Title, &filechooser.OpenFileOptions{
-		Multiple: true,
-		Filters:  toFilters(o.Filters),
-	})
+func portalOpen(title string, filters []runtime.FileFilter, multiple, directory bool) ([]string, error) {
+	opts := &filechooser.OpenFileOptions{Multiple: multiple, Directory: directory}
+	if !directory {
+		opts.Filters = toFilters(filters)
+	}
+	uris, err := filechooser.OpenFile("", title, opts)
 	if err != nil || len(uris) == 0 {
 		return nil, err
 	}
@@ -54,19 +57,23 @@ func (a *App) openMultipleFilesDialog(o runtime.OpenDialogOptions) ([]string, er
 }
 
 func (a *App) openFileDialog(o runtime.OpenDialogOptions) (string, error) {
-	paths, err := a.openMultipleFilesDialog(o) // même chose, sans sélection multiple
+	paths, err := portalOpen(o.Title, o.Filters, false, false)
 	if err != nil || len(paths) == 0 {
 		return "", err
 	}
 	return paths[0], nil
 }
 
+func (a *App) openMultipleFilesDialog(o runtime.OpenDialogOptions) ([]string, error) {
+	return portalOpen(o.Title, o.Filters, true, false)
+}
+
 func (a *App) openDirectoryDialog(o runtime.OpenDialogOptions) (string, error) {
-	uris, err := filechooser.OpenFile("", o.Title, &filechooser.OpenFileOptions{Directory: true})
-	if err != nil || len(uris) == 0 {
+	paths, err := portalOpen(o.Title, nil, false, true)
+	if err != nil || len(paths) == 0 {
 		return "", err
 	}
-	return uriToPath(uris[0]), nil
+	return paths[0], nil
 }
 
 func (a *App) saveFileDialog(o runtime.SaveDialogOptions) (string, error) {
