@@ -79,16 +79,18 @@ export default function App() {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.ctrlKey && e.key === "s") {
+      const mod = e.ctrlKey || e.metaKey
+
+      if (mod  && e.key === "s") {
         e.preventDefault();
         // Sauvegarder — on émet un événement custom que ContactDetail écoutera
         window.dispatchEvent(new CustomEvent("kardoo:save"));
       }
-      if (e.ctrlKey && e.key === "o") {
+      if (mod  && e.key === "o") {
         e.preventDefault();
         withDirtyCheck(openFile);
       }
-      if (e.ctrlKey && e.key === "n") {
+      if (mod  && e.key === "n") {
         e.preventDefault();
         handleNewContact();
       }
