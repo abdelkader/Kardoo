@@ -10,10 +10,10 @@ import { useTranslation } from "react-i18next";
 import { resolveMembers } from "../utils/groups";
 
 const { Text } = Typography;
-const cardStyle = { marginBottom: 10, borderColor: "#bbb" };
+const cardStyle = { marginBottom: 10, borderColor: "var(--app-border)" };
 const headStyle = {
-  backgroundColor: "#f0f0f0",
-  borderBottom: "1px solid #bbb",
+  backgroundColor: "var(--app-muted)",
+  borderBottom: "1px solid var(--app-border)",
 };
 
 export default function GroupDetail({
@@ -222,7 +222,10 @@ export default function GroupDetail({
                   size={20}
                   src={m.resolved.photo || undefined}
                   icon={!m.resolved.photo && <UserOutlined />}
-                  style={{ backgroundColor: "#1677ff", flexShrink: 0 }}
+                  style={{
+                    backgroundColor: "var(--theme-primary)",
+                    flexShrink: 0,
+                  }}
                 />
                 <Text style={{ fontSize: 11 }} type="success">
                   {m.resolved.fn}

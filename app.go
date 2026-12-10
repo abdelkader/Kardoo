@@ -26,6 +26,8 @@ type AppConfig struct {
 	BackupDir    string   `json:"backupDir"`
 	Language     string   `json:"language"`
 	ExportFields []string `json:"exportFields"`
+	ThemeMode    string   `json:"themeMode"`
+	ColorPalette string   `json:"colorPalette"`
 }
 
 func isWritable(dir string) bool {

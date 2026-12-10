@@ -9,6 +9,8 @@ export namespace main {
 	    backupDir: string;
 	    language: string;
 	    exportFields: string[];
+	    themeMode: string;
+	    colorPalette: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new AppConfig(source);
@@ -24,6 +26,8 @@ export namespace main {
 	        this.backupDir = source["backupDir"];
 	        this.language = source["language"];
 	        this.exportFields = source["exportFields"];
+	        this.themeMode = source["themeMode"];
+	        this.colorPalette = source["colorPalette"];
 	    }
 	}
 

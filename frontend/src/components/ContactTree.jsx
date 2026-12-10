@@ -81,9 +81,11 @@ function ContactRow({
           display: "flex",
           alignItems: "center",
           gap: 8,
-          background: isSelected ? "#e6f4ff" : "transparent",
+          background: isSelected
+            ? "color-mix(in srgb, var(--theme-primary) 14%, var(--app-surface))"
+            : "transparent",
           borderLeft: isSelected
-            ? "3px solid #1677ff"
+            ? "3px solid var(--theme-primary)"
             : "3px solid transparent",
         }}
       >
@@ -92,7 +94,7 @@ function ContactRow({
           src={contact.photo || undefined}
           icon={<UserOutlined />}
           style={{
-            backgroundColor: contact.photo ? "transparent" : "#1677ff",
+            backgroundColor: contact.photo ? "transparent" : "var(--theme-primary)",
             flexShrink: 0,
           }}
           onError={() => false}
@@ -144,9 +146,11 @@ function GroupFolder({
           display: "flex",
           alignItems: "center",
           gap: 6,
-          background: isSelected ? "#fff7e6" : "transparent",
+          background: isSelected
+            ? "color-mix(in srgb, var(--theme-primary) 14%, var(--app-surface))"
+            : "transparent",
           borderLeft: isSelected
-            ? "3px solid #fa8c16"
+            ? "3px solid var(--theme-primary)"
             : "3px solid transparent",
           userSelect: "none",
         }}
@@ -156,9 +160,9 @@ function GroupFolder({
         }}
       >
         {open ? (
-          <FolderOpenOutlined style={{ color: "#fa8c16", fontSize: 16 }} />
+          <FolderOpenOutlined style={{ color: "var(--theme-primary)", fontSize: 16 }} />
         ) : (
-          <FolderOutlined style={{ color: "#fa8c16", fontSize: 16 }} />
+          <FolderOutlined style={{ color: "var(--theme-primary)", fontSize: 16 }} />
         )}
         <Text strong style={{ fontSize: 12, flex: 1 }}>
           {group.fn}

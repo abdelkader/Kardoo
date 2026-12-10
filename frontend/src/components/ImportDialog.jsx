@@ -89,7 +89,7 @@ export default function ImportDialog({ open, onClose, onImport }) {
             style={{
               maxHeight: 320,
               overflow: "auto",
-              border: "1px solid #f0f0f0",
+              border: "1px solid var(--app-border)",
               borderRadius: 6,
             }}
             dataSource={preview}

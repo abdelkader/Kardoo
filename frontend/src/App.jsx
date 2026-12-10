@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Modal, Empty } from "antd";
+import { Modal, Empty, ConfigProvider, theme } from "antd";
 import { generateAllVCards } from "./utils/vcard";
 import { LoadConfig, SaveVCardFile } from "../wailsjs/go/main/App";
 import {
@@ -23,6 +23,7 @@ import DuplicatesDialog from "./components/DuplicatesDialog";
 import "antd/dist/reset.css";
 import { useTranslation } from "react-i18next";
 import { App as AntApp } from "antd";
+import { getPalette } from "./theme";
 
 export default function App() {
   const [hideRadius, setHideRadius] = useState(false);
@@ -35,6 +36,8 @@ export default function App() {
   const [appConfig, setAppConfig] = useState({
     backupOnSave: false,
     backupDir: "",
+    themeMode: "light",
+    colorPalette: "rose",
   });
   const [exportOpen, setExportOpen] = useState(false);
   const [exportContacts, setExportContacts] = useState([]);
@@ -59,15 +62,29 @@ export default function App() {
     addContact,
   } = useContacts(appConfig);
   const { message } = AntApp.useApp();
+  const themeMode = appConfig.themeMode === "dark" ? "dark" : "light";
+  const colorPalette = getPalette(appConfig.colorPalette);
 
   useEffect(() => {
     LoadConfig()
       .then((cfg) => {
-        setAppConfig(cfg);
+        setAppConfig({
+          ...cfg,
+          themeMode: cfg.themeMode || "light",
+          colorPalette: getPalette(cfg.colorPalette).id,
+        });
         if (cfg.language) i18n.changeLanguage(cfg.language);
       })
       .catch(console.error);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.themeMode = themeMode;
+    document.documentElement.style.setProperty(
+      "--theme-primary",
+      colorPalette.primary,
+    );
+  }, [themeMode, colorPalette]);
 
   useEffect(() => {
     OnFileDrop((x, y, paths) => {
@@ -113,7 +130,7 @@ export default function App() {
         display: "flex",
         flexDirection: "column",
         height: "100vh",
-        border: "1px solid #3a3f4b",
+        border: "1px solid var(--app-border)",
         borderRadius: "10px",
         overflow: "hidden",
         boxSizing: "border-box",
@@ -193,7 +210,23 @@ export default function App() {
   );
 
   return (
-    <div style={wrapperStyle}>
+    <ConfigProvider
+      theme={{
+        algorithm:
+          themeMode === "dark" ? theme.darkAlgorithm : theme.defaultAlgorithm,
+        token: {
+          colorPrimary: colorPalette.primary,
+          colorBgBase: themeMode === "dark" ? "#141414" : "#ffffff",
+          colorBgContainer: themeMode === "dark" ? "#1f1f1f" : "#ffffff",
+          colorText: themeMode === "dark" ? "#f0f0f0" : "#1f1f1f",
+          colorBorder: themeMode === "dark" ? "#434343" : "#d9d9d9",
+        },
+      }}
+    >
+    <div
+      className="kardoo-app"
+      style={{ ...wrapperStyle, "--theme-primary": colorPalette.primary }}
+    >
       <TitleBar currentFilePath={currentFilePath} isDirty={isDirty} />
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
         <IconBar
@@ -214,11 +247,12 @@ export default function App() {
           }}
         />
         <div
+          className="contact-sidebar"
           style={{
             width: 240,
-            borderRight: "1px solid #f0f0f0",
+            borderRight: "1px solid var(--app-border)",
             overflow: "auto",
-            background: "#fff",
+            background: "var(--app-surface)",
           }}
         >
           <ContactTree
@@ -239,7 +273,13 @@ export default function App() {
           />
         </div>
         <div
-          style={{ flex: 1, padding: 24, overflow: "auto", background: "#fff" }}
+          className="contact-workspace"
+          style={{
+            flex: 1,
+            padding: 24,
+            overflow: "auto",
+            background: "var(--app-bg)",
+          }}
         >
           {displayedContact ? (
             displayedContact.kind === "group" ? (
@@ -292,6 +332,9 @@ export default function App() {
       <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
       <SettingsDialog
         open={settingsOpen}
+        onAppearanceChange={(appearance) =>
+          setAppConfig((prev) => ({ ...prev, ...appearance }))
+        }
         onClose={() => {
           setSettingsOpen(false);
           LoadConfig().then(setAppConfig).catch(console.error);
@@ -327,5 +370,6 @@ export default function App() {
         onDeleteContacts={(ids) => deleteContacts(ids)}
       />
     </div>
+    </ConfigProvider>
   );
 }

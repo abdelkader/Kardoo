@@ -22,6 +22,7 @@
 - 🔍 Search contacts by name or organization
 - 🖼️ Change contact photo from a local image file
 - ⚠️ Unsaved changes protection on contact switch or file open
+- 🎨 Light and dark themes with 12 selectable color palettes, saved in settings
 
 ---
 

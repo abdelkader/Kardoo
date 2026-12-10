@@ -29,9 +29,9 @@ function ContactCard({ contact }) {
         alignItems: "flex-start",
         gap: 10,
         padding: "8px 12px",
-        background: "#fafafa",
+        background: "var(--app-muted)",
         borderRadius: 6,
-        border: "1px solid #f0f0f0",
+        border: "1px solid var(--app-border)",
         flex: 1,
       }}
     >
@@ -40,7 +40,7 @@ function ContactCard({ contact }) {
         src={contact.photo}
         icon={<UserOutlined />}
         style={{
-          backgroundColor: contact.photo ? "transparent" : "#1677ff",
+          backgroundColor: contact.photo ? "transparent" : "var(--theme-primary)",
           flexShrink: 0,
         }}
       />
@@ -56,7 +56,7 @@ function ContactCard({ contact }) {
         {contact.tel?.map((t, i) => (
           <Text
             key={i}
-            style={{ fontSize: 11, display: "block", color: "#1677ff" }}
+            style={{ fontSize: 11, display: "block", color: "var(--theme-primary)" }}
           >
             📞 {t.value}
           </Text>
@@ -64,7 +64,7 @@ function ContactCard({ contact }) {
         {contact.email?.map((e, i) => (
           <Text
             key={i}
-            style={{ fontSize: 11, display: "block", color: "#52c41a" }}
+            style={{ fontSize: 11, display: "block", color: "var(--theme-primary)" }}
           >
             ✉️ {e.value}
           </Text>
@@ -92,11 +92,11 @@ function DuplicateGroup({ group, onMerge, onIgnore, onDeleteDuplicates }) {
   return (
     <div
       style={{
-        border: "1px solid #f0f0f0",
+        border: "1px solid var(--app-border)",
         borderRadius: 8,
         padding: 12,
         marginBottom: 12,
-        background: "#fff",
+        background: "var(--app-surface)",
       }}
     >
       <div
@@ -240,9 +240,9 @@ export default function DuplicatesDialog({
           alignItems: "center",
           marginBottom: 16,
           padding: "8px 12px",
-          background: "#f9f9f9",
+          background: "var(--app-muted)",
           borderRadius: 6,
-          border: "1px solid #f0f0f0",
+          border: "1px solid var(--app-border)",
         }}
       >
         <Text style={{ fontSize: 12, flexShrink: 0 }}>

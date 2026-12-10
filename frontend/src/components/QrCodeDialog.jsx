@@ -131,7 +131,7 @@ export default function QrCodeDialog({ open, onClose, contact }) {
           ref={canvasRef}
           style={{
             borderRadius: 8,
-            border: "1px solid #eee",
+            border: "1px solid var(--app-border)",
             display: error ? "none" : "block", // ← toujours dans le DOM
           }}
         />

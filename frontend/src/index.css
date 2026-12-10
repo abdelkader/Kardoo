@@ -2,3 +2,160 @@
   font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+:root {
+  color-scheme: light;
+  --app-bg: #ffffff;
+  --app-surface: #ffffff;
+  --app-muted: #f5f5f5;
+  --app-text: #1f1f1f;
+  --app-secondary-text: #666666;
+  --app-border: #e5e5e5;
+  --app-header-bg: #f0f0f0;
+  --app-rail-bg: #1e1e2e;
+}
+
+:root[data-theme-mode="dark"] {
+  color-scheme: dark;
+  --app-bg: #141414;
+  --app-surface: #1f1f1f;
+  --app-muted: #262626;
+  --app-text: #f0f0f0;
+  --app-secondary-text: #bfbfbf;
+  --app-border: #434343;
+  --app-header-bg: #1f1f1f;
+  --app-rail-bg: #14141f;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+:root[data-theme-mode="dark"] body,
+:root[data-theme-mode="dark"] .kardoo-app {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+:root[data-theme-mode="dark"] .ant-card,
+:root[data-theme-mode="dark"] .ant-card .ant-card-body {
+  background-color: var(--app-surface) !important;
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+:root[data-theme-mode="dark"] .ant-card .ant-card-head {
+  background-color: var(--app-muted) !important;
+  border-color: var(--app-border);
+}
+
+:root[data-theme-mode="dark"] .ant-typography:not(
+    .ant-typography-secondary,
+    .ant-typography-success,
+    .ant-typography-warning,
+    .ant-typography-danger
+  ),
+:root[data-theme-mode="dark"] .ant-tabs-tab-btn,
+:root[data-theme-mode="dark"] .ant-empty-description,
+:root[data-theme-mode="dark"] .ant-checkbox-wrapper,
+:root[data-theme-mode="dark"] .ant-radio-wrapper,
+:root[data-theme-mode="dark"] .ant-form-item-label > label {
+  color: var(--app-text);
+}
+
+:root[data-theme-mode="dark"] .ant-typography-secondary {
+  color: var(--app-secondary-text) !important;
+}
+
+:root[data-theme-mode="dark"] .ant-input,
+:root[data-theme-mode="dark"] .ant-input-affix-wrapper,
+:root[data-theme-mode="dark"] .ant-picker,
+:root[data-theme-mode="dark"] .ant-select-selector,
+:root[data-theme-mode="dark"] .ant-select-dropdown,
+:root[data-theme-mode="dark"] .ant-picker-dropdown .ant-picker-panel,
+:root[data-theme-mode="dark"] .ant-dropdown .ant-dropdown-menu,
+:root[data-theme-mode="dark"] .ant-popover-inner {
+  background-color: var(--app-muted) !important;
+  border-color: var(--app-border) !important;
+  color: var(--app-text) !important;
+}
+
+:root[data-theme-mode="dark"] .ant-input::placeholder,
+:root[data-theme-mode="dark"] .ant-select-selection-placeholder {
+  color: var(--app-secondary-text);
+}
+
+:root[data-theme-mode="dark"] .ant-select-item,
+:root[data-theme-mode="dark"] .ant-picker-cell,
+:root[data-theme-mode="dark"] .ant-dropdown-menu-item {
+  color: var(--app-text);
+}
+
+:root[data-theme-mode="dark"] .ant-select-item-option-active,
+:root[data-theme-mode="dark"] .ant-dropdown-menu-item:hover {
+  background-color: var(--app-border);
+}
+
+:root[data-theme-mode="dark"] .ant-tabs-nav::before,
+:root[data-theme-mode="dark"] .ant-list-item {
+  border-color: var(--app-border);
+}
+
+:root[data-theme-mode="dark"] .ant-modal-content,
+:root[data-theme-mode="dark"] .ant-modal-header,
+:root[data-theme-mode="dark"] .ant-modal-footer {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+}
+
+:root[data-theme-mode="dark"] .ant-modal-title,
+:root[data-theme-mode="dark"] .ant-modal-close {
+  color: var(--app-text);
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+.kardoo-app {
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+.contact-sidebar {
+  background: var(--app-surface) !important;
+  border-color: var(--app-border) !important;
+}
+
+.contact-workspace {
+  background: var(--app-bg) !important;
+}
+
+.kardoo-titlebar {
+  color: var(--app-text);
+}
+
+.kardoo-titlebar button svg {
+  color: var(--app-text);
+}
+
+.kardoo-titlebar button svg rect,
+.kardoo-titlebar button svg path {
+  stroke: currentColor;
+}
+
+.kardoo-titlebar button svg rect[fill] {
+  fill: currentColor;
+}
+
+.kardoo-palette-option {
+  color: var(--app-text);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+}
+
+.kardoo-palette-option[aria-pressed="true"] {
+  border-color: var(--theme-primary);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--theme-primary) 20%, transparent);
+}
+

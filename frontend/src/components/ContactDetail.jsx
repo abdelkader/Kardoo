@@ -43,10 +43,10 @@ const URL_TYPES = [
   "Twitter",
 ];
 
-const cardStyle = { marginBottom: 10, borderColor: "#bbb" };
+const cardStyle = { marginBottom: 10, borderColor: "var(--app-border)" };
 const headStyle = {
-  backgroundColor: "#f0f0f0",
-  borderBottom: "1px solid #bbb",
+  backgroundColor: "var(--app-muted)",
+  borderBottom: "1px solid var(--app-border)",
 };
 
 // Composant réutilisable pour une ligne label + input inline
@@ -110,12 +110,12 @@ function ItemList({
             value={item.type}
             onChange={(e) => onChange(i, "type", e.target.value)}
             style={{
-              border: "1px solid #d9d9d9",
+              border: "1px solid var(--app-border)",
               borderRadius: 6,
               padding: "3px 6px",
               fontSize: 12,
-              color: "#555",
-              background: "#fafafa",
+              color: "var(--app-text)",
+              background: "var(--app-muted)",
             }}
           >
             {typeOptions.map((t) => (
@@ -357,7 +357,7 @@ export default function ContactDetail({ contact, onSave, onDirtyChange }) {
               src={form.photo || undefined}
               icon={!form.photo && <UserOutlined />}
               style={{
-                backgroundColor: form.photo ? "transparent" : "#1677ff",
+                backgroundColor: form.photo ? "transparent" : "var(--theme-primary)",
               }}
             />
 
@@ -622,7 +622,7 @@ export default function ContactDetail({ contact, onSave, onDirtyChange }) {
                   height: 56,
                   objectFit: "contain",
                   borderRadius: 6,
-                  border: "1px solid #ddd",
+                  border: "1px solid var(--app-border)",
                 }}
                 onError={(e) => {
                   e.target.style.display = "none";
@@ -634,11 +634,11 @@ export default function ContactDetail({ contact, onSave, onDirtyChange }) {
                   width: 56,
                   height: 56,
                   borderRadius: 6,
-                  border: "1px dashed #ccc",
+                  border: "1px dashed var(--app-border)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  background: "#fafafa",
+                  background: "var(--app-muted)",
                 }}
               >
                 <Text

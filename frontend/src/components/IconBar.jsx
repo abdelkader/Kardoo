@@ -53,13 +53,13 @@ export default function IconBar({
     <div
       style={{
         width: 52,
-        background: "#1e1e2e",
+        background: "var(--app-rail-bg)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         padding: "8px 0",
         gap: 4,
-        borderRight: "1px solid #333",
+        borderRight: "1px solid var(--app-border)",
       }}
     >
       <IconBarBtn

@@ -26,11 +26,12 @@ export default function TitleBar({ currentFilePath, isDirty }) {
         alignItems: "center",
         justifyContent: "space-between",
         height: 32,
-        background: "#f0f0f0",
-        borderBottom: "1px solid #ddd",
+        background: "var(--app-header-bg)",
+        borderBottom: "1px solid var(--app-border)",
         userSelect: "none",
         "--wails-draggable": "drag",
       }}
+      className="kardoo-titlebar"
     >
       {/* Logo + Titre + Fichier */}
       <div
@@ -42,13 +43,13 @@ export default function TitleBar({ currentFilePath, isDirty }) {
         }}
       >
         <img src={logo} style={{ width: 24, height: 24 }} />
-        <span style={{ fontSize: 13, fontWeight: 700, color: "#333" }}>
+        <span style={{ fontSize: 13, fontWeight: 700 }}>
           Kardoo
         </span>
         {fileName && (
           <>
-            <span style={{ color: "#bbb", fontSize: 13 }}>—</span>
-            <span style={{ fontSize: 12, color: "#666" }}>{fileName}</span>
+            <span style={{ color: "var(--app-secondary-text)", fontSize: 13 }}>—</span>
+            <span style={{ fontSize: 12, color: "var(--app-secondary-text)" }}>{fileName}</span>
             {isDirty && (
               <span
                 style={{
@@ -69,7 +70,7 @@ export default function TitleBar({ currentFilePath, isDirty }) {
       <div style={{ display: "flex", "--wails-draggable": "no-drag" }}>
         <TitleBarButton onClick={handleMinimize} title="Réduire">
           <svg width="10" height="1" viewBox="0 0 10 1">
-            <rect width="10" height="1" fill="#333" />
+            <rect width="10" height="1" fill="currentColor" />
           </svg>
         </TitleBarButton>
         <TitleBarButton onClick={handleMaximize} title="Agrandir">
@@ -77,7 +78,7 @@ export default function TitleBar({ currentFilePath, isDirty }) {
             <svg width="10" height="10" viewBox="0 0 10 10">
               <path
                 d="M2 0H10V8H8V10H0V2H2V0ZM2 2H1V9H7V8H2V2ZM3 1V7H9V1H3Z"
-                fill="#333"
+                fill="currentColor"
               />
             </svg>
           ) : (
@@ -87,7 +88,7 @@ export default function TitleBar({ currentFilePath, isDirty }) {
                 y="0.5"
                 width="9"
                 height="9"
-                stroke="#333"
+                stroke="currentColor"
                 fill="none"
               />
             </svg>
@@ -95,7 +96,7 @@ export default function TitleBar({ currentFilePath, isDirty }) {
         </TitleBarButton>
         <TitleBarButton onClick={handleClose} title="Fermer" isClose>
           <svg width="10" height="10" viewBox="0 0 10 10">
-            <path d="M1 1L9 9M9 1L1 9" stroke="#333" strokeWidth="1.5" />
+            <path d="M1 1L9 9M9 1L1 9" stroke="currentColor" strokeWidth="1.5" />
           </svg>
         </TitleBarButton>
       </div>
@@ -115,7 +116,12 @@ function TitleBarButton({ onClick, children, title, isClose }) {
         width: 46,
         height: 32,
         border: "none",
-        background: hover ? (isClose ? "#e81123" : "#e0e0e0") : "transparent",
+        background: hover
+          ? isClose
+            ? "#e81123"
+            : "var(--app-muted)"
+          : "transparent",
+        color: "var(--app-text)",
         cursor: "default",
         display: "flex",
         alignItems: "center",

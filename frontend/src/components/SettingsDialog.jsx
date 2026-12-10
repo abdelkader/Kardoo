@@ -9,6 +9,7 @@ import {
   Card,
   Select,
   Checkbox,
+  Radio,
 } from "antd";
 import { FolderOpenOutlined } from "@ant-design/icons";
 import {
@@ -16,13 +17,14 @@ import {
   LoadConfig,
   ChooseDirectory,
 } from "../../wailsjs/go/main/App";
+import { COLOR_PALETTES, getPalette } from "../theme";
 
 const { Text } = Typography;
 
-const cardStyle = { marginBottom: 10, borderColor: "#bbb" };
+const cardStyle = { marginBottom: 10, borderColor: "var(--app-border)" };
 const headStyle = {
-  backgroundColor: "#f0f0f0",
-  borderBottom: "1px solid #bbb",
+  backgroundColor: "var(--app-muted)",
+  borderBottom: "1px solid var(--app-border)",
 };
 
 const ALL_FIELDS = [
@@ -53,25 +55,38 @@ const ALL_FIELDS = [
   { value: "rev", label: "Revision" },
 ];
 
-export default function SettingsDialog({ open, onClose }) {
+export default function SettingsDialog({ open, onClose, onAppearanceChange }) {
   const { t, i18n } = useTranslation();
 
   const [config, setConfig] = useState({
     backupOnSave: false,
     backupDir: "",
     language: "",
+    themeMode: "light",
+    colorPalette: "rose",
   });
-  
+
   const isAllSelected =
     !config.exportFields || config.exportFields.length === 0;
   useEffect(() => {
     if (open) {
-      LoadConfig().then(setConfig).catch(console.error);
+      LoadConfig()
+        .then((savedConfig) =>
+          setConfig({
+            ...savedConfig,
+            themeMode: savedConfig.themeMode || "light",
+            colorPalette: getPalette(savedConfig.colorPalette).id,
+          }),
+        )
+        .catch(console.error);
     }
   }, [open]);
 
   const update = (field, value) => {
     setConfig((prev) => ({ ...prev, [field]: value }));
+    if (field === "themeMode" || field === "colorPalette") {
+      onAppearanceChange({ [field]: value });
+    }
   };
 
   const handleChooseDir = async () => {
@@ -83,15 +98,15 @@ export default function SettingsDialog({ open, onClose }) {
     }
   };
 
-const handleSave = async () => {
-  try {
-    await SaveConfig(config);
-    if (config.language) i18n.changeLanguage(config.language);
-    onClose();
-  } catch (e) {
-    console.error("SaveConfig failed:", e);
-  }
-};
+  const handleSave = async () => {
+    try {
+      await SaveConfig(config);
+      if (config.language) i18n.changeLanguage(config.language);
+      onClose();
+    } catch (e) {
+      console.error("SaveConfig failed:", e);
+    }
+  };
 
   return (
     <Modal
@@ -99,6 +114,7 @@ const handleSave = async () => {
       title={t("settings.title")}
       onCancel={onClose}
       width={480}
+      styles={{ body: { maxHeight: "70vh", overflowY: "auto" } }}
       footer={[
         <Button key="cancel" onClick={onClose}>
           {t("settings.close")}
@@ -108,6 +124,87 @@ const handleSave = async () => {
         </Button>,
       ]}
     >
+      <Card
+        size="small"
+        title={
+          <Text strong style={{ fontSize: 12 }}>
+            {t("settings.appearance")}
+          </Text>
+        }
+        style={cardStyle}
+        headStyle={headStyle}
+      >
+        <Text style={{ display: "block", fontSize: 12, marginBottom: 6 }}>
+          {t("settings.mode")}
+        </Text>
+        <Radio.Group
+          size="small"
+          value={config.themeMode || "light"}
+          onChange={(e) => update("themeMode", e.target.value)}
+          optionType="button"
+          buttonStyle="solid"
+          options={[
+            { value: "light", label: t("settings.light") },
+            { value: "dark", label: t("settings.dark") },
+          ]}
+        />
+        <Text style={{ display: "block", fontSize: 12, margin: "12px 0 6px" }}>
+          {t("settings.color_palette")}
+        </Text>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+            gap: 6,
+          }}
+        >
+          {COLOR_PALETTES.map((palette) => (
+            <button
+              key={palette.id}
+              type="button"
+              className="kardoo-palette-option"
+              aria-pressed={(config.colorPalette || "rose") === palette.id}
+              onClick={() => update("colorPalette", palette.id)}
+              style={{
+                minWidth: 0,
+                padding: "6px 7px",
+                borderRadius: 6,
+                cursor: "pointer",
+                textAlign: "left",
+              }}
+            >
+              <span style={{ display: "block", fontSize: 11, marginBottom: 5 }}>
+                {t(`settings.palettes.${palette.id}`)}
+              </span>
+              <span style={{ display: "flex", gap: 3 }}>
+                {palette.colors.map((color) => (
+                  <span
+                    key={color}
+                    aria-hidden="true"
+                    style={{
+                      width: 14,
+                      height: 14,
+                      borderRadius: "50%",
+                      background: color,
+                    }}
+                  />
+                ))}
+              </span>
+            </button>
+          ))}
+        </div>
+        <Text
+          type="secondary"
+          style={{ display: "block", fontSize: 11, marginTop: 6 }}
+        >
+          {t("settings.selected_palette", {
+            palette: t(
+              `settings.palettes.${getPalette(config.colorPalette).id}`,
+            ),
+          })}
+        </Text>
+      </Card>
+
       <Card
         size="small"
         title={
