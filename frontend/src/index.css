@@ -10,7 +10,6 @@
   --app-text: #1f1f1f;
   --app-secondary-text: #666666;
   --app-border: #e5e5e5;
-  --app-header-bg: #f0f0f0;
   --app-rail-bg: #1e1e2e;
 }
 
@@ -22,7 +21,6 @@
   --app-text: #f0f0f0;
   --app-secondary-text: #bfbfbf;
   --app-border: #434343;
-  --app-header-bg: #1f1f1f;
   --app-rail-bg: #14141f;
   background: var(--app-bg);
   color: var(--app-text);
@@ -128,23 +126,6 @@ body {
 
 .contact-workspace {
   background: var(--app-bg) !important;
-}
-
-.kardoo-titlebar {
-  color: var(--app-text);
-}
-
-.kardoo-titlebar button svg {
-  color: var(--app-text);
-}
-
-.kardoo-titlebar button svg rect,
-.kardoo-titlebar button svg path {
-  stroke: currentColor;
-}
-
-.kardoo-titlebar button svg rect[fill] {
-  fill: currentColor;
 }
 
 .kardoo-palette-option {

@@ -41,7 +41,7 @@ func main() {
 		Title:     "Kardoo",
 		Width:     w,
 		Height:    h,
-		Frameless: true,
+		Frameless: false,
 		MinWidth:  600,
 		MinHeight: 400,
 		AssetServer: &assetserver.Options{
@@ -51,11 +51,9 @@ func main() {
 			EnableFileDrop:     true,
 			DisableWebViewDrop: true,
 		},
-		BackgroundColour: &options.RGBA{R: 0, G: 0, B: 0, A: 0},
 		Linux: &linux.Options{
-			ProgramName:         "Kardoo",
-			Icon:                icon,
-			WindowIsTranslucent: true,
+			ProgramName: "Kardoo",
+			Icon:        icon,
 		},
 		OnStartup: app.startup,
 		OnBeforeClose: func(ctx context.Context) bool {

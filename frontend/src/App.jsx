@@ -2,11 +2,7 @@ import { useState, useEffect } from "react";
 import { Modal, Empty, ConfigProvider, theme } from "antd";
 import { generateAllVCards } from "./utils/vcard";
 import { LoadConfig, SaveVCardFile } from "../wailsjs/go/main/App";
-import {
-  OnFileDrop,
-  WindowIsMaximised,
-  EventsOn,
-} from "../wailsjs/runtime/runtime";
+import { OnFileDrop } from "../wailsjs/runtime/runtime";
 import { useContacts } from "./hooks/useContacts";
 import IconBar from "./components/IconBar";
 import ContactTree from "./components/ContactTree";
@@ -16,7 +12,6 @@ import AboutDialog from "./components/AboutDialog";
 import SettingsDialog from "./components/SettingsDialog";
 import QrCodeDialog from "./components/QrCodeDialog";
 import ExportDialog from "./components/ExportDialog";
-import TitleBar from "./components/TitleBar";
 import ImportDialog from "./components/ImportDialog";
 import MediaDialog from "./components/MediaDialog";
 import DuplicatesDialog from "./components/DuplicatesDialog";
@@ -26,7 +21,6 @@ import { App as AntApp } from "antd";
 import { getPalette } from "./theme";
 
 export default function App() {
-  const [hideRadius, setHideRadius] = useState(false);
   const [search, setSearch] = useState("");
   const [isDirty, setIsDirty] = useState(false);
   const [pendingAction, setPendingAction] = useState(null);
@@ -117,25 +111,6 @@ export default function App() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isDirty, displayedContact]);
 
-  useEffect(() => {
-    WindowIsMaximised().then((m) => setHideRadius(m));
-    EventsOn("window_changed", ({ maximised, fullscreen }) => {
-      setHideRadius(maximised || fullscreen);
-    });
-  }, []);
-
-  const wrapperStyle = hideRadius
-    ? { display: "flex", flexDirection: "column", height: "100vh" }
-    : {
-        display: "flex",
-        flexDirection: "column",
-        height: "100vh",
-        border: "1px solid var(--app-border)",
-        borderRadius: "10px",
-        overflow: "hidden",
-        boxSizing: "border-box",
-      };
-
   const withDirtyCheck = (action) => {
     if (isDirty) setPendingAction(() => action);
     else action();
@@ -225,9 +200,13 @@ export default function App() {
     >
     <div
       className="kardoo-app"
-      style={{ ...wrapperStyle, "--theme-primary": colorPalette.primary }}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100vh",
+        "--theme-primary": colorPalette.primary,
+      }}
     >
-      <TitleBar currentFilePath={currentFilePath} isDirty={isDirty} />
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
         <IconBar
           onOpen={() => withDirtyCheck(openFile)}
