@@ -10,6 +10,9 @@ on:
         required: true
         default: '1.0.0'
 
+permissions:
+  contents: write
+
 jobs:
   release-macos:
     name: Release macOS (universal)
@@ -20,10 +23,10 @@ jobs:
         id: version
         shell: bash
         run: |
-          if [ "${{ github.event.release.tag_name }}" == "" ]; then
-            version=$(echo "${{ github.event.inputs.tag }}" | sed -e 's/v//g')
+          if [ -z "${{ github.event.release.tag_name }}" ]; then
+            version=$(echo "${{ github.event.inputs.tag }}" | sed -e 's/^v//')
           else
-            version=$(echo "${{ github.event.release.tag_name }}" | sed -e 's/v//g')
+            version=$(echo "${{ github.event.release.tag_name }}" | sed -e 's/^v//')
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
@@ -33,7 +36,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: 1.25.6
+          go-version: '1.25.6'
           cache: true
 
       - name: Setup Node
@@ -41,23 +44,25 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install Wails
-        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.11.0
-
-      - name: Build frontend assets
+      - name: Install Wails CLI (same version as go.mod)
         run: |
-          cd frontend
-          npm install
+          go install github.com/wailsapp/wails/v2/cmd/wails@v2.11.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm install
 
       - name: Build macOS app
         run: |
           wails build -clean -platform darwin/universal \
-          -ldflags "-X main.version=v${{ steps.version.outputs.version }}"
+            -ldflags "-X main.version=v${{ steps.version.outputs.version }}"
 
       - name: Zip the app
+        working-directory: build/bin
         run: |
-          cd build/bin
-          ditto -c -k --keepParent Kardoo.app Kardoo_${{ steps.version.outputs.version }}_macos_universal.zip
+          ditto -c -k --keepParent Kardoo.app \
+            "Kardoo_${{ steps.version.outputs.version }}_macos_universal.zip"
 
       - name: Keep as workflow artifact
         uses: actions/upload-artifact@v4
@@ -68,7 +73,7 @@ jobs:
 
       - name: Upload release asset
         if: github.event_name == 'release'
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.version }}
           files: build/bin/Kardoo_${{ steps.version.outputs.version }}_macos_universal.zip
