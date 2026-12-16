@@ -11,6 +11,7 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 	"github.com/wailsapp/wails/v2/pkg/options/linux"
+	"github.com/wailsapp/wails/v2/pkg/options/mac"
 )
 
 //go:embed all:frontend/dist
@@ -55,6 +56,7 @@ func main() {
 			ProgramName: "Kardoo",
 			Icon:        icon,
 		},
+		Mac: &mac.Options{},
 		OnStartup: app.startup,
 		OnBeforeClose: func(ctx context.Context) bool {
 			app.saveWindowState(ctx)
